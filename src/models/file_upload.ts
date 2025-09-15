@@ -10,4 +10,8 @@ export type file_upload = {
      */
     content?: Readable;
     filename?: string;
+    /**
+     * MIME type for the file part
+     */
+    mimetype?: string;
 };

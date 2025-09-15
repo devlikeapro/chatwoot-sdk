@@ -92,6 +92,7 @@ export class Messages {
                         },
                     }),
                     filename: value?.filename as string,
+                    mimetype: (value as any)?.mimetype,
                 };
             });
         }
@@ -147,11 +148,17 @@ export class Messages {
                 return {
                     content: new Readable({
                         read() {
-                            this.push(Buffer.from(value?.content as string, value?.encoding as BufferEncoding));
+                            this.push(
+                                Buffer.from(
+                                    value?.content as string,
+                                    (value?.encoding as BufferEncoding) || ("base64" as BufferEncoding)
+                                )
+                            );
                             this.push(null);
                         },
                     }),
                     filename: value?.filename as string,
+                    contentType: (value as any)?.mimetype || (value as any)?.contentType,
                 };
             });
         }

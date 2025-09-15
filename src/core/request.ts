@@ -116,7 +116,12 @@ const getFormData = (options: ApiRequestOptions): FormData | undefined => {
 
         const process = (key: string, value: any) => {
             if (isFileUpload(value)) {
-                formData.append("attachments[]", value.content, value.filename);
+                // Always append as attachments[] for Chatwoot API
+                // Include per-part content type when provided
+                const options: any = value.mimetype
+                    ? { filename: value.filename, contentType: value.mimetype }
+                    : value.filename;
+                formData.append("attachments[]", value.content, options);
             } else if (isString(value) || isBlob(value)) {
                 formData.append(key, value);
             } else {

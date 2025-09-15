@@ -62,7 +62,9 @@ client.messages.create({
             {
                 content: "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/...gUaFFSdABUVmZpaSnFk7kXiPwNOgbDxE5JKbEAAAAASUVORK5CYII=",
                 encoding: "base64",
-                filename: "test.png"
+                filename: "test.png",
+                // optional: sets per-file Content-Type of the multipart part
+                mimetype: "image/png"
             }
         ]
     }
