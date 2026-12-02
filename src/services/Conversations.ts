@@ -330,4 +330,37 @@ export class Conversations {
             },
         });
     }
+
+    /**
+     * Update Last Seen
+     * Marks the conversation as seen by the agent (moves agent_last_seen_at, which unread counts use)
+     * @returns void Success
+     * @throws ApiError
+     */
+    public updateLastSeen({
+        accountId,
+        conversationId,
+    }: {
+        /**
+         * The numeric ID of the account
+         */
+        accountId: number;
+        /**
+         * The numeric ID of the conversation
+         */
+        conversationId: number;
+    }): CancelablePromise<void> {
+        return __request(this.chatwootAPI, {
+            method: "POST",
+            url: "/api/v1/accounts/{account_id}/conversations/{conversation_id}/update_last_seen",
+            path: {
+                account_id: accountId,
+                conversation_id: conversationId,
+            },
+            errors: {
+                401: `Unauthorized`,
+                404: `Conversation not found`,
+            },
+        });
+    }
 }
