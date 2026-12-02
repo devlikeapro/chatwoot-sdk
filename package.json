@@ -1,10 +1,10 @@
 {
-  "name": "@figuro/chatwoot-sdk",
+  "name": "@devlikeapro/chatwoot-sdk",
   "version": "1.1.16",
   "description": "SDK for JS/Typescript for Chatwoot.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/figurolatam/chatwoot-sdk.git"
+    "url": "https://github.com/devlikeapro/chatwoot-sdk.git"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

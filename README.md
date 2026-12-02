@@ -1,5 +1,4 @@
 # Chatwoot API SDK
-[![npm (scoped)](https://img.shields.io/npm/v/@figuro/chatwoot-sdk)](https://www.npmjs.com/package/@figuro/chatwoot-sdk) ![GitHub Workflow Status (with branch)](https://img.shields.io/github/actions/workflow/status/figurolatam/chatwoot-sdk/npm-publish.yml?logo=github-actions) [![NPM](https://img.shields.io/npm/l/@figuro/chatwoot-sdk)](https://opensource.org/licenses/MIT)
 
 The Chatwoot SDK is a JavaScript client that allows developers to connect to the Chatwoot API. With full TypeScript support, the SDK provides an easy-to-use interface for developers to interact with the Chatwoot platform programmatically.
 
@@ -12,19 +11,19 @@ To learn more about the Chatwoot API, please refer to [Chatwoot's documentation]
 Using **npm**:
 
 ```shell
-npm i @figuro/chatwoot-sdk --save
+npm i github:devlikeapro/chatwoot-sdk#master --save
 ```
 
 Using **yarn**:
 
 ```shell
-yarn add @figuro/chatwoot-sdk
+yarn add @devlikeapro/chatwoot-sdk@github:devlikeapro/chatwoot-sdk#master
 ```
 
 ## Example
 
 ```typescript
-import ChatwootClient from "@figuro/chatwoot-sdk";
+import ChatwootClient from "@devlikeapro/chatwoot-sdk";
 
 const client = new ChatwootClient({
     config: {
